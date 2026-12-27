@@ -49,10 +49,12 @@ function readSettings() { return {
     // higher = more variety, more overlap.
     variety: Math.max(0, num("variety", 1)),
     // 0..1: how much recency counts vs. accumulated per-app focus time.
-    recencyWeight: Math.min(1, Math.max(0, num("recencyWeight", 0.6))),
+    // At 1 with a low baseOverlapCost, windows you are not using are nearly
+    // free to cover, which lets edges spread further.
+    recencyWeight: Math.min(1, Math.max(0, num("recencyWeight", 1))),
     recencyHalfLifeSec: Math.max(1, num("recencyHalfLifeSec", 600)),
     // Covering even an unused window costs a little; covering a hot one costs more.
-    baseOverlapCost: Math.max(0, num("baseOverlapCost", 0.15)),
+    baseOverlapCost: Math.max(0, num("baseOverlapCost", 0.02)),
     // Pixels kept free from the edges of the usable screen area.
     margin: Math.max(0, num("margin", 0)),
     // Reshuffle search: time budget per screen and cap on layouts tried.
@@ -116,7 +118,7 @@ function readSettings() { return {
     fitClasses: String(readConfig("fitClasses", ""))
         .split(",").map(function (s) { return s.trim().toLowerCase(); })
         .filter(function (s) { return s.length > 0; }),
-    fitPercent: Math.min(100, Math.max(30, num("fitPercent", 90))),
+    fitPercent: Math.min(100, Math.max(30, num("fitPercent", 80))),
     excludeClasses: String(readConfig("excludeClasses",
         "krunner,plasmashell,ksplashqml,kwin_wayland,xwaylandvideobridge," +
         "org.kde.polkit-kde-authentication-agent-1,ksmserver-logout-greeter,wfica_splash"))

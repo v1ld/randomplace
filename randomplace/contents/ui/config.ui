@@ -44,8 +44,8 @@
          <property name="decimals"><number>2</number></property>
          <property name="minimum"><double>0</double></property>
          <property name="maximum"><double>5</double></property>
-         <property name="singleStep"><double>0.05</double></property>
-         <property name="value"><double>0.15</double></property>
+         <property name="singleStep"><double>0.01</double></property>
+         <property name="value"><double>0.02</double></property>
         </widget>
        </item>
        <item row="3" column="0">
@@ -289,11 +289,11 @@
        </item>
        <item row="12" column="1">
         <widget class="QSpinBox" name="kcfg_fitPercent">
-         <property name="toolTip"><string>Share of the screen's width and height. 90 % leaves a tenth of the screen to move within in each direction.</string></property>
+         <property name="toolTip"><string>Share of the screen's width and height. 80 % leaves a fifth of the screen to move within in each direction.</string></property>
          <property name="minimum"><number>30</number></property>
          <property name="maximum"><number>100</number></property>
          <property name="suffix"><string> % of the screen, each way</string></property>
-         <property name="value"><number>90</number></property>
+         <property name="value"><number>80</number></property>
         </widget>
        </item>
       </layout>
@@ -321,7 +321,7 @@
          <property name="minimum"><double>0</double></property>
          <property name="maximum"><double>1</double></property>
          <property name="singleStep"><double>0.05</double></property>
-         <property name="value"><double>0.6</double></property>
+         <property name="value"><double>1</double></property>
         </widget>
        </item>
        <item row="2" column="0">

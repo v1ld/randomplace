@@ -14,7 +14,7 @@
     </entry>
     <entry name="baseOverlapCost" type="Double">
       <label>Cost of covering an unused window</label>
-      <default>0.15</default>
+      <default>0.02</default>
       <min>0</min>
       <max>5</max>
     </entry>
@@ -103,7 +103,7 @@
     </entry>
     <entry name="fitPercent" type="Int">
       <label>Size given to those windows (% of the screen, each way)</label>
-      <default>90</default>
+      <default>80</default>
       <min>30</min>
       <max>100</max>
     </entry>
@@ -111,7 +111,7 @@
     <!-- Usage -->
     <entry name="recencyWeight" type="Double">
       <label>Recent focus versus long-term app use</label>
-      <default>0.6</default>
+      <default>1</default>
       <min>0</min>
       <max>1</max>
     </entry>

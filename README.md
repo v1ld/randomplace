@@ -51,7 +51,7 @@ Changes apply at the next window placement or reshuffle, with no reload needed.
 |---|---|---|
 | **Placement** | | |
 | `variety` | 1.0 | Randomness versus exposure. At 0 the best spot found is always chosen. At 1, a spot that hides about 5% more of an average window is still reasonably likely. Higher values give more variety and more overlap. |
-| `baseOverlapCost` | 0.15 | Cost of covering a window that is never used, relative to about 1.15 for a heavily used one. |
+| `baseOverlapCost` | 0.02 | Cost of covering a window that is not in use, relative to about 1 for the one you are working in. The low default makes idle windows nearly free to cover, which spreads window edges further; raise it (0.15 was the default before 2.3.1) if too much gets covered. |
 | `margin` | 0 | Pixels kept clear of the usable-area edges. It is ignored, with a log message, if it would leave less than 200 px. |
 | `candidates` | 600 | Random positions tried when a window opens. |
 | `optimizeMs` | 150 | Time budget for a whole reshuffle, shared between screens. |
@@ -69,9 +69,9 @@ Changes apply at the next window placement or reshuffle, with no reload needed.
 | `heightVariation` | 25 | On each reshuffle, make every freely movable window up to this many percent lower than its base height, but never lower than half the screen; windows already that low keep their height. 0 never changes the height. See *Size variation* below. |
 | `widthVariation` | 0 | The same for the width, drawn separately. Off by default: a narrower window reflows its content, and sideways room is rarely short. |
 | `fitClasses` | (empty) | Comma-separated window classes that are given `fitPercent` of the screen when they open as a window or leave fullscreen. Empty by default, which turns this off; for a Citrix Workspace session use `wfica`. See *Near-fullscreen windows* below. |
-| `fitPercent` | 90 | The share of the screen's width and height those windows get. |
+| `fitPercent` | 80 | The share of the screen's width and height those windows get. |
 | **Usage** | | |
-| `recencyWeight` | 0.6 | 0 = only long-term per-app use counts; 1 = only how recently each window was focused. |
+| `recencyWeight` | 1 | 0 = only long-term per-app use counts; 1 = only how recently each window was focused. |
 | `recencyHalfLifeSec` | 600 | How quickly a window's "recently focused" bonus fades. |
 | `usageHalfLifeDays` | 14 | How quickly remembered app usage fades. |
 | `idleCapSec` | 600 | Without the helper's clock, the longest single stretch counted at once. |
@@ -178,7 +178,7 @@ The wear map records window borders only. It says nothing about the inside of wi
 
 A window that stays fullscreen all day, such as a remote desktop session, can't be moved, so whatever is static inside it sits on the same pixels. Listing its window class in `fitClasses` changes that:
 
-- **When it opens as a plain window,** it is given `fitPercent` of the screen's width and height (90% by default) and placed at random.
+- **When it opens as a plain window,** it is given `fitPercent` of the screen's width and height (80% by default) and placed at random.
 - **When it opens fullscreen,** it is left alone. It is sized the same way as soon as the app itself leaves fullscreen, for example from a button in the app's own toolbar (in a Citrix Workspace session, *Window* on the connection bar), and again each time it does, so the size is always the same. The script never takes such a window out of fullscreen itself: a remote desktop would go on drawing the full-screen resolution into the smaller window.
 - **After that** it is moved like any other window, on reshuffles and by drift, and not resized by the script again. A remote session therefore changes resolution once, when it becomes a window.
 - **What it buys:** at 90% on a 4267×1800 screen the window has 427 px of sideways room and 180 px of vertical room, so a static element 48 px wide is spread over about ten times its width.
@@ -493,6 +493,7 @@ Monitor, brightness, theme and game settings that reduce burn-in risk are covere
 
 ## Version history
 
+- **2.3.1:** new defaults, after a month of measured use: windows you are not using are nearly free to cover (`recencyWeight` 1, was 0.6; `baseOverlapCost` 0.02, was 0.15), and `fitClasses` windows get 80% of the screen (`fitPercent`, was 90), which doubles their room to move. Settings you have changed yourself are kept.
 - **2.3.0:** size variation is split by direction: `heightVariation` (25) and `widthVariation` (0, new) replace `sizeVariation`, which is no longer read; delete it from `kwinrc` if you had set it. Width is off by default because it added little and narrower windows are a nuisance. Height variation never takes a window below half the screen height and leaves windows at or below that height alone, since below it there is nothing to gain. The *own range* lines of the wear report now need 20 hours per app instead of 2.
 - **2.2.1:** `fitClasses` is now empty by default; set it to `wfica` for a Citrix Workspace session. A `fitClasses` window that opens fullscreen is no longer taken out of fullscreen; it is sized when the app itself leaves fullscreen, every time. The Citrix Workspace connection splash (`wfica_splash`) is in the default `excludeClasses`, so it is no longer placed like an app window.
 - **2.2.0:** notification popups now appear anywhere on the screen by default (`notificationSpread` 100) and keep off the window you're working in. Windows that span the full height or width of the screen are moved along their free side instead of being pinned (`slideFullSpan`). Windows are made up to 25% smaller than the size you gave them on each reshuffle (`sizeVariation`; 0 turns it off), with each app's usual window size remembered so windows don't shrink across restarts. Near-fullscreen sizing for windows you'd otherwise keep fullscreen (`fitClasses`, `fitPercent`). Drift now also runs while you work (`driftWhileActive`, `driftActivePx`). The wear report shows how widely each app's windows range over the screen (*own range*). `wearHalfLifeDays` now defaults to five years, because real wear never fades; if the old value is stored in your `kwinrc`, set the new one yourself.
